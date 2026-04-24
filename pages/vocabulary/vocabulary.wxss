@@ -1,0 +1,72 @@
+.vocab-header {
+  margin-bottom: 20rpx;
+}
+
+.clear-btn {
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 24rpx;
+  padding: 0 22rpx;
+}
+
+.vocab-item {
+  margin-bottom: 20rpx;
+}
+
+.vocab-word {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1f2430;
+}
+
+.vocab-phonetic {
+  margin-top: 8rpx;
+  color: #5b7cfa;
+  font-size: 24rpx;
+}
+
+.vocab-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.action-btn {
+  font-size: 22rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  background: #eef3ff;
+  color: #5b7cfa;
+}
+
+.vocab-translation {
+  margin-top: 18rpx;
+  line-height: 1.7;
+  color: #3b4250;
+}
+
+.explain-wrap {
+  margin-top: 18rpx;
+}
+
+.vocab-footer {
+  margin-top: 18rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.delete-btn {
+  width: 160rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  border-radius: 999rpx;
+  background: #fff1f1;
+  color: #ff5a5f;
+  font-size: 24rpx;
+}
+
+.empty-card {
+  text-align: center;
+}

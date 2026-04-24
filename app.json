@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/vocabulary/vocabulary"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#5B7CFA",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "单词查询/翻译助手",
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#F5F7FB"
+  },
+  "tabBar": {
+    "color": "#8A8F99",
+    "selectedColor": "#5B7CFA",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "查询",
+        "iconPath": "assets/icons/search.png",
+        "selectedIconPath": "assets/icons/search-active.png"
+      },
+      {
+        "pagePath": "pages/vocabulary/vocabulary",
+        "text": "生词本",
+        "iconPath": "assets/icons/book.png",
+        "selectedIconPath": "assets/icons/book-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

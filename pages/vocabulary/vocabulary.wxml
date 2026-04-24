@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="card vocab-header">
+    <view class="flex-between">
+      <view>
+        <view class="card-title">我的生词本</view>
+        <view class="muted">共 {{list.length}} 个单词</view>
+      </view>
+      <button
+        wx:if="{{list.length}}"
+        class="btn-ghost clear-btn"
+        bindtap="clearAll"
+      >
+        清空
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length}}">
+    <view wx:for="{{list}}" wx:key="word" class="card vocab-item">
+      <view class="flex-between vocab-top">
+        <view>
+          <view class="vocab-word">{{item.word}}</view>
+          <view class="vocab-phonetic">
+            <text wx:if="{{item.ukphone}}">UK /{{item.ukphone}}/ </text>
+            <text wx:if="{{item.usphone}}">US /{{item.usphone}}/</text>
+          </view>
+        </view>
+
+        <view class="vocab-actions">
+          <button
+            class="action-btn"
+            bindtap="playPronunciation"
+            data-word="{{item.word}}"
+            data-type="uk"
+          >
+            英音
+          </button>
+          <button
+            class="action-btn"
+            bindtap="playPronunciation"
+            data-word="{{item.word}}"
+            data-type="us"
+          >
+            美音
+          </button>
+        </view>
+      </view>
+
+      <view class="vocab-translation">{{item.translation}}</view>
+
+      <view wx:if="{{item.explains && item.explains.length}}" class="explain-wrap">
+        <text wx:for="{{item.explains}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+
+      <view class="vocab-footer">
+        <button class="delete-btn" bindtap="deleteItem" data-word="{{item.word}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="card empty-card">
+    <view class="empty-state">{{emptyText}}</view>
+  </view>
+</view>

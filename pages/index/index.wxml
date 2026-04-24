@@ -1,0 +1,124 @@
+<view class="page-bg">
+  <view class="container">
+    <view class="hero card">
+      <view class="search-panel search-panel-hero">
+        <view class="search-input-wrap search-input-wrap-hero">
+          <textarea
+            class="search-input search-textarea search-input-hero"
+            placeholder="输入后自动查询，例如：apple / take care of / How are you"
+            value="{{keyword}}"
+            bindinput="onInput"
+            bindconfirm="onConfirm"
+            confirm-type="search"
+            auto-height="true"
+            maxlength="200"
+          ></textarea>
+          <view wx:if="{{keyword}}" class="search-clear" bindtap="clearInput">×</view>
+        </view>
+      </view>
+
+      <view class="lang-switch">
+        <view class="lang-switch-label">目标语言</view>
+        <picker mode="selector" range="{{targetLangOptions}}" range-key="label" bindchange="onTargetLangChange">
+          <view class="lang-picker">
+            <text class="lang-picker-value">{{targetLangLabel}}</text>
+            <text class="lang-picker-arrow">▾</text>
+          </view>
+        </picker>
+      </view>
+
+      <view wx:if="{{loading}}" class="state-text loading-text">正在查询中...</view>
+      <view wx:if="{{errorText}}" class="state-text error-text">{{errorText}}</view>
+    </view>
+
+    <view wx:if="{{hasResult && result}}" class="card result-card">
+      <view class="result-header">
+        <view>
+          <text class="result-word" selectable="true">{{result.query}}</text>
+          <view class="result-phonetic">
+            <text wx:if="{{result.phonetics.uk}}" selectable="true">UK /{{result.phonetics.uk}}/</text>
+            <text wx:if="{{result.phonetics.us}}" selectable="true">US /{{result.phonetics.us}}/</text>
+          </view>
+        </view>
+
+      </view>
+
+      <view class="result-block translation-block">
+        <view class="section-title">翻译</view>
+        <text class="translation-text" selectable="true">{{result.translation}}</text>
+        <view class="copy-btn copy-btn-float" bindtap="copyResultTranslation" aria-label="复制翻译">
+          <text class="copy-icon">⧉</text>
+        </view>
+      </view>
+
+      <view wx:if="{{result.explains && result.explains.length}}" class="result-block">
+        <view class="section-title">释义</view>
+        <view class="explain-list">
+          <text wx:for="{{result.explains}}" wx:key="*this" class="explain-item" selectable="true">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="result-actions-bottom">
+        <button class="btn-primary add-btn" bindtap="addToVocabulary">加入生词本</button>
+      </view>
+    </view>
+
+    <view class="card daily-card">
+      <view class="section-header">
+        <view>
+          <view class="section-title">每日一句</view>
+          <view class="section-subtitle">每天一句地道表达，积累更自然</view>
+        </view>
+        <view class="daily-actions">
+          <view class="daily-date">{{dailyDate}}</view>
+          <view class="daily-refresh" bindtap="refreshDailySentence" aria-label="刷新每日一句">↻</view>
+        </view>
+      </view>
+
+      <text class="daily-word" selectable="true">{{dailySentence.sentence}}</text>
+      <text class="daily-translation" selectable="true">{{dailySentence.translation}}</text>
+
+      <view class="daily-tags">
+        <text class="tag" selectable="true">{{dailySentence.note}}</text>
+      </view>
+    </view>
+
+    <view class="card history-card">
+      <view class="section-header">
+        <view>
+          <view class="section-title">最近查询</view>
+          <view class="section-subtitle">快速回顾最近搜索过的单词</view>
+        </view>
+        <button
+          wx:if="{{historyList && historyList.length}}"
+          class="history-clear-btn"
+          bindtap="clearHistoryList"
+        >
+          清空
+        </button>
+      </view>
+
+      <view class="history-list" wx:if="{{historyList && historyList.length}}">
+        <view
+          wx:for="{{historyList}}"
+          wx:key="word"
+          class="history-item"
+          bindtap="onHistoryTap"
+          data-word="{{item.word}}"
+        >
+          <view class="history-word">{{item.word}}</view>
+          <view class="history-translation">{{item.translation}}</view>
+        </view>
+      </view>
+
+      <view wx:else class="empty-state">暂无历史记录</view>
+    </view>
+
+    <view wx:if="{{!hasResult && !loading}}" class="card empty-card">
+      <view class="empty-state">
+        <view class="empty-title">开始查询吧</view>
+        <view class="empty-desc">输入一个英文单词即可查看结果</view>
+      </view>
+    </view>
+  </view>
+</view>
